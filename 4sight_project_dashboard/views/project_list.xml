@@ -55,7 +55,7 @@
             <field name="search_view_id" ref="project.view_project_project_filter"/>
         </record>
 
-        <menuitem name="Projects List" id="menu_project_analysis_list"
+        <menuitem name="Projects Status" id="menu_project_analysis_list"
                   sequence="20"
                   parent="project.menu_project_management"
                   action="project_project_action_view"/>

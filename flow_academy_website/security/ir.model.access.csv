@@ -1,2 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_event_category,event_category,model_event_category,,1,1,1,1
+access_flow_academy_event_session_employee,flow.academy.event.session.employee,model_flow_academy_event_session,base.group_user,1,0,0,0
+access_flow_academy_event_session_user,flow.academy.event.session.user,model_flow_academy_event_session,event.group_event_user,1,1,1,1

@@ -13,6 +13,10 @@ class Event(models.Model):
 
     start_time = fields.Float(string="Start time")
     end_time = fields.Float(string="End time")
+    enable_sessions = fields.Boolean(string="Enable Sessions")
+    session_ids = fields.One2many(
+        "flow.academy.event.session", "event_id", string="Sessions", copy=True
+    )
 
     trainer = fields.Char(string="Trainer")
     location_type = fields.Selection(string="Location", selection=[('ON Site', 'On-site'), ('Online', 'Online'), ])
@@ -29,6 +33,26 @@ class Event(models.Model):
             if not vals.get('website_published'):
                 vals['website_published'] = True
         return super().create(vals_list)
+
+
+class EventSession(models.Model):
+    _name = "flow.academy.event.session"
+    _description = "Event Session"
+    _order = "date, start_time, id"
+    _rec_name = "date"
+
+    event_id = fields.Many2one("event.event", required=True, ondelete="cascade", index=True)
+    date = fields.Date(required=True)
+    start_time = fields.Float(string="Start Time", required=True)
+    end_time = fields.Float(string="End Time", required=True)
+
+    _sql_constraints = [
+        (
+            "valid_session_times",
+            "CHECK (start_time >= 0 AND start_time < end_time AND end_time <= 24)",
+            "Enter session times between 00:00 and 24:00, with the end time after the start time.",
+        ),
+    ]
 
 
 class EventType(models.Model):
