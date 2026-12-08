@@ -28,29 +28,30 @@
             </div>
         </xpath>
 
-        <xpath expr="//div[@id='informations']/div[@name='reference']" position="replace">
-            <div class="col-auto col-3 mw-100 mb-2" t-if="o.ref" name="reference">
-                <strong>Reference:</strong>
+        <xpath expr="//div[@id='informations']/div[@name='reference']" position="after">
+            <div class="col-auto col-3 mw-100 mb-2" t-if="o.job_ids" name="jobsheets_ref">
+                <strong>Job Sheets Ref:</strong>
                 <br/>
                 <t t-if="len(o.job_ids) == 1">
+                    <p class="m-0" t-field="o.job_ids[0].jobsheet_start" t-options="{'widget': 'date'}"/>
                     <p class="m-0" t-field="o.ref"/>
                 </t>
                 <t t-if="len(o.job_ids) == 2">
-                    <p class="m-0" t-field="o.job_ids[0].create_date" t-options="{'widget': 'date'}"/>
+                    <t t-value="o.job_ids.sorted(key=lambda p: p.jobsheet_start)" t-set="jobs"/>
+                    <p class="m-0" t-field="jobs[0].jobsheet_start" t-options="{'widget': 'date'}"/>
                     and
-                    <p class="m-0" t-field="o.job_ids[1].create_date" t-options="{'widget': 'date'}"/>
+                    <p class="m-0" t-field="jobs[1].jobsheet_start" t-options="{'widget': 'date'}"/>
                 </t>
-                <t t-if="len(o.job_ids) > 2">
-                    <t t-set="first_jobsheet" t-value="o.job_ids.sorted(key=lambda p: p.create_date)[0].create_date"/>
-                    <t t-set="last_jobsheet" t-value="o.job_ids.sorted(key=lambda p: p.create_date)[-1].create_date"/>
+                <t t-if="len(o.job_ids) &gt; 2">
+                    <t t-value="o.job_ids.sorted(key=lambda p: p.jobsheet_start)" t-set="jobs"/>
+                    <t t-set="first_jobsheet" t-value="jobs[0].jobsheet_start"/>
+                    <t t-set="last_jobsheet" t-value="jobs[-1].jobsheet_start"/>
                     From
                     <t t-esc="first_jobsheet.strftime('%Y-%m-%d')"/>
                     To
                     <t t-esc="last_jobsheet.strftime('%Y-%m-%d')"/>
                 </t>
-                <t t-if="not o.job_ids">
-                  <p class="m-0" t-field="o.ref"/>
-                </t>
+
             </div>
 
         </xpath>
