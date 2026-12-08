@@ -17,9 +17,20 @@ class Event(models.Model):
     session_ids = fields.One2many(
         "flow.academy.event.session", "event_id", string="Sessions", copy=True
     )
+    event_hours = fields.Float(string="Event Hours", compute="_compute_event_hours", store=True)
 
     trainer = fields.Char(string="Trainer")
     location_type = fields.Selection(string="Location", selection=[('ON Site', 'On-site'), ('Online', 'Online'), ])
+
+    @api.depends("start_time", "end_time", "enable_sessions", "session_ids.start_time", "session_ids.end_time")
+    def _compute_event_hours(self):
+        for event in self:
+            if event.enable_sessions:
+                event.event_hours = sum(
+                    session.end_time - session.start_time for session in event.session_ids
+                )
+            else:
+                event.event_hours = event.end_time - event.start_time
 
     @api.depends('event_ticket_ids', 'event_ticket_ids.price')
     def compute_price(self):
