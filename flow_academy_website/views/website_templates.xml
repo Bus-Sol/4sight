@@ -620,7 +620,8 @@
 
                                                 <div class="row mb-2">
                                                     <div class="col-auto text-center course-icon">
-                                                        <i class="fa fa-dollar fa-lg text-primary" style="width: 24px;"/>
+
+                                                        <i class="fa-solid fa-euro-sign fa-lg text-primary" style="width: 24px;"/>
                                                     </div>
                                                     <div class="col">
                                                         Price:

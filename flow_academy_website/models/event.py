@@ -13,9 +13,24 @@ class Event(models.Model):
 
     start_time = fields.Float(string="Start time")
     end_time = fields.Float(string="End time")
+    enable_sessions = fields.Boolean(string="Enable Sessions")
+    session_ids = fields.One2many(
+        "flow.academy.event.session", "event_id", string="Sessions", copy=True
+    )
+    event_hours = fields.Float(string="Event Hours", compute="_compute_event_hours", store=True)
 
     trainer = fields.Char(string="Trainer")
     location_type = fields.Selection(string="Location", selection=[('ON Site', 'On-site'), ('Online', 'Online'), ])
+
+    @api.depends("start_time", "end_time", "enable_sessions", "session_ids.start_time", "session_ids.end_time")
+    def _compute_event_hours(self):
+        for event in self:
+            if event.enable_sessions:
+                event.event_hours = sum(
+                    session.end_time - session.start_time for session in event.session_ids
+                )
+            else:
+                event.event_hours = event.end_time - event.start_time
 
     @api.depends('event_ticket_ids', 'event_ticket_ids.price')
     def compute_price(self):
@@ -29,6 +44,26 @@ class Event(models.Model):
             if not vals.get('website_published'):
                 vals['website_published'] = True
         return super().create(vals_list)
+
+
+class EventSession(models.Model):
+    _name = "flow.academy.event.session"
+    _description = "Event Session"
+    _order = "date, start_time, id"
+    _rec_name = "date"
+
+    event_id = fields.Many2one("event.event", required=True, ondelete="cascade", index=True)
+    date = fields.Date(required=True)
+    start_time = fields.Float(string="Start Time", required=True)
+    end_time = fields.Float(string="End Time", required=True)
+
+    _sql_constraints = [
+        (
+            "valid_session_times",
+            "CHECK (start_time >= 0 AND start_time < end_time AND end_time <= 24)",
+            "Enter session times between 00:00 and 24:00, with the end time after the start time.",
+        ),
+    ]
 
 
 class EventType(models.Model):

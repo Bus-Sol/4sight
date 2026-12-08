@@ -707,7 +707,43 @@ class EventTypeController(http.Controller):
             'events': events,
         })
 
+    @http.route('/courses/ai-emerging-technologies/cyber-security-for-the-modern-workplace', type='http', auth="public",
+                website=True)
+    def get_upcoming_courses_26(self, **kw):
+        # Switch to company 1 context
+        company_1 = request.env['res.company'].sudo().browse(1)
+        now = datetime.now()
 
+        events = request.env['event.event'].sudo().with_company(company_1).search([
+            ('event_category_id', '=', 26),
+            ('date_begin', '>=', now),
+            ('stage_id.pipe_end', '=', False)
+        ])
+
+        _logger.info(f"categ 26 events >> {events}")
+
+        return request.render('website.cyber_security_for_modern_places', {
+            'events': events,
+        })
+
+    @http.route('/courses/ai-emerging-technologies/integrating-cyber-in-business-operations', type='http', auth="public",
+                website=True)
+    def get_upcoming_courses_27(self, **kw):
+        # Switch to company 1 context
+        company_1 = request.env['res.company'].sudo().browse(1)
+        now = datetime.now()
+
+        events = request.env['event.event'].sudo().with_company(company_1).search([
+            ('event_category_id', '=', 27),
+            ('date_begin', '>=', now),
+            ('stage_id.pipe_end', '=', False)
+        ])
+
+        _logger.info(f"categ 27 events >> {events}")
+
+        return request.render('website.integrating-cyber-in-business-operations', {
+            'events': events,
+        })
 
 
     @http.route(
