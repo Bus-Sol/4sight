@@ -591,21 +591,49 @@
                                                         <i class="fa fa-calendar fa-lg text-primary" style="width: 24px;"/>
                                                     </div>
                                                     <div class="col">
-                                                        <span t-field="event.date_begin" t-options="{&quot;format&quot;: &quot;d MMMM y&quot;}"/>
-                                                        <t t-if="event.location_type">
-                                                            (<span t-field="event.location_type"/>)
+                                                        <t t-if="event.enable_sessions">
+                                                            <t t-set="s" t-value="1"/>
+                                                            <t t-foreach="event.session_ids" t-as="session">
+                                                                <li>
+                                                                    Session <span t-esc="s"/> : &amp;nbsp;
+                                                                    <span t-field="session.date" t-options="{&quot;format&quot;: &quot;d MMMM y&quot;}"/>.
+
+                                                                    <span t-field="session.start_time" t-options="{&quot;widget&quot;: &quot;float_time&quot;}"/>
+                                                                    -
+                                                                    <span t-field="session.end_time" t-options="{&quot;widget&quot;: &quot;float_time&quot;}"/>
+                                                                    <t t-if="session.location_type">
+                                                                                (
+
+                                                                        <span t-field="session.location_type"/>)
+
+
+                                                                    </t>
+                                                                </li>
+                                                                <t t-set="s" t-value="s+1"/>
+
+
+                                                            </t>
+
                                                         </t>
+
+                                                        <t t-else="">
+                                                            <span t-field="event.date_begin" t-options="{&quot;format&quot;: &quot;d MMMM y&quot;}"/>
+                                                            <t t-if="event.location_type">
+                                                                (<span t-field="event.location_type"/>)
+                                                            </t>
+                                                        </t>
+
                                                     </div>
                                                 </div>
 
-                                                <div class="row mb-2">
+                                                <div class="row mb-2" t-if="not event.enable_sessions">
                                                     <div class="col-auto text-center">
                                                         <i class="fa fa-clock-o fa-lg text-primary" style="width: 24px;"/>
                                                     </div>
                                                     <div class="col">
-                                                        <span t-field="event.start_time" t-options="{&quot;widget&quot;: &quot;float_time&quot;}"/>
-                                                        -
-                                                        <span t-field="event.end_time" t-options="{&quot;widget&quot;: &quot;float_time&quot;}"/>
+                                                            <span t-field="event.start_time" t-options="{&quot;widget&quot;: &quot;float_time&quot;}"/>
+                                                            -
+                                                            <span t-field="event.end_time" t-options="{&quot;widget&quot;: &quot;float_time&quot;}"/>
                                                     </div>
                                                 </div>
 
@@ -621,7 +649,7 @@
                                                 <div class="row mb-2">
                                                     <div class="col-auto text-center course-icon">
 
-                                                        <i class="fa-solid fa-euro-sign fa-lg text-primary" style="width: 24px;"/>
+                                                        <i class="fa fa-euro fa-lg text-primary" style="width: 24px;"/>
                                                     </div>
                                                     <div class="col">
                                                         Price:

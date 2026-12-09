@@ -56,6 +56,8 @@ class EventSession(models.Model):
     date = fields.Date(required=True)
     start_time = fields.Float(string="Start Time", required=True)
     end_time = fields.Float(string="End Time", required=True)
+    location_type = fields.Selection(string="Location", selection=[('ON Site', 'On-site'), ('Online', 'Online'), ], default="ON Site")
+
 
     _sql_constraints = [
         (
