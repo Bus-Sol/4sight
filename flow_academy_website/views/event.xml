@@ -31,6 +31,7 @@
                                 <field name="date"/>
                                 <field name="start_time" widget="float_time"/>
                                 <field name="end_time" widget="float_time"/>
+                                <field name="location_type" required="1"/>
                             </tree>
                         </field>
                     </page>
