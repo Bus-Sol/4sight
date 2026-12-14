@@ -7,8 +7,10 @@
     """,
     'author': '4Sight Group',
     'website': '',
+    'license': 'OPL-1',
     'depends': [
         'sale',
+        'sale_management',
         'account',
         'account_reports',
         'account_followup',
@@ -16,9 +18,11 @@
         'report_qweb_element_page_visibility',
         'helpdesk',
         'crm',
-        "mail"
+        "mail",
+        "hr_timesheet"
     ],
     'data': [
+        'data/mail_template.xml',
         'views/account_followups.xml',
         'views/sale_view.xml',
         'report/external_layout_background.xml',
@@ -27,6 +31,7 @@
         'views/view_crm_kanban.xml',
         'views/view_account_inv_send.xml',
         'views/view_partner_form.xml',
+        'views/sale_order_template.xml',
     ],
     'demo': [
     ],
