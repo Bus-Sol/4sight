@@ -10,3 +10,5 @@ class EventCategory(models.Model):
     cover = fields.Binary(string="Cover", attachment=True)
 
     info_link = fields.Char(string="Info Link")
+
+    price = fields.Float(string="Price")
