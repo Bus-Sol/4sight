@@ -236,9 +236,11 @@ class EventTypeController(http.Controller):
 
         event_categs = request.env['event.category'].sudo().with_company(company_1).search([])
         now = datetime.now()
+        categs = {}
         categs_data = {}
 
         for categ in event_categs:
+            categs[categ.id] = categ
             categs_data[categ.id] = []
             events = request.env['event.event'].sudo().with_company(company_1).search([
                 ('company_id', '=', 1),
@@ -252,6 +254,7 @@ class EventTypeController(http.Controller):
         _logger.info(f"categs_data >> {categs_data}")
 
         return (request.render('website.upcoming-courses-1', {
+            'categs': categs,
             'categs_data': categs_data,
         }))
 
