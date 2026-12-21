@@ -11,6 +11,9 @@
                         <group>
                             <field name="name"/>
                             <field name="cover" widget="image"/>
+                            <field name="info_link"/>
+                            <field name="price"/>
+
                         </group>
                     </sheet>
                 </form>
@@ -23,6 +26,7 @@
             <field name="arch" type="xml">
                 <tree string="">
                     <field name="name"/>
+                    <field name="price"/>
                 </tree>
             </field>
         </record>
