@@ -265,6 +265,7 @@ class EventTypeController(http.Controller):
         # Switch to company 1 context
         company_1 = request.env['res.company'].sudo().browse(1)
         now = datetime.now()
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(1)
 
         events = request.env['event.event'].sudo().with_company(company_1).search([
             ('event_category_id', '=', 1),
@@ -276,6 +277,7 @@ class EventTypeController(http.Controller):
 
         return request.render('website.practical-ai-for-the-workplace', {
             'events': events,
+            'categ': categ
         })
 
     @http.route('/courses/marketing-communication/seo-for-marketers', type='http', auth="public", website=True)
@@ -289,11 +291,13 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(2)
 
         _logger.info(f"seo_events >> {seo_events}")
 
         return request.render('website.seo-for-marketers', {
             'events': seo_events,
+            'categ': categ,
         })
 
     @http.route('/courses/marketing-communication/mastering-canva-for-social-media', type='http', auth="public", website=True)
@@ -307,11 +311,13 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(3)
 
         _logger.info(f"categ 3 events >> {events}")
 
         return request.render('website.master-canva-for-social-media', {
             'events': events,
+            'categ': categ,
         })
     #
     @http.route('/courses/ai-emerging-technologies/ai-for-business-administrators-personal-assistants', type='http', auth="public", website=True)
@@ -325,11 +331,13 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(4)
 
         _logger.info(f"ai_events >> {ai_events}")
 
         return request.render('website.ai-for-work-1_1b3066', {
             'events': ai_events,
+            'categ': categ,
         })
 
     @http.route('/courses/ai-emerging-technologies/blockchain-distributed-ledger-technologies', type='http', auth="public", website=True)
@@ -343,11 +351,13 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(5)
 
         _logger.info(f"categ 5 events >> {events}")
 
         return request.render('website.ai-for-work-1_56f972', {
             'events': events,
+            'categ': categ,
         })
 
     #
@@ -362,11 +372,13 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(6)
 
         _logger.info(f"categ 6 events >> {events}")
 
         return request.render('website.ai-for-work-1_3efddc', {
             'events': events,
+            'categ': categ,
         })
 
     @http.route('/courses/marketing-communication/public-speaking-foundations', type='http', auth="public", website=True)
@@ -380,11 +392,13 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(7)
 
         _logger.info(f"categ 7 events >> {events}")
 
         return request.render('website.ai-for-work-1_6fed98', {
             'events': events,
+            'categ': categ,
         })
 
 
@@ -400,11 +414,13 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(8)
 
         _logger.info(f"categ 8 events >> {events}")
 
         return request.render('website.ai-for-work-1_96645e', {
             'events': events,
+            'categ': categ,
         })
 
 
@@ -419,6 +435,7 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(9)
 
         _logger.info(f"categ 9 events >> {events}")
 
@@ -428,6 +445,7 @@ class EventTypeController(http.Controller):
 
         return request.render('website.practical-ai-for-the-workplace_98b110_5ed383_1c31c7_1ffeda', {
             'events': events,
+            'categ': categ,
         })
 
     @http.route('/courses/sales-commercial-leadership/sales-accelerator-foundations', type='http', auth="public", website=True)
@@ -441,11 +459,13 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(10)
 
         _logger.info(f"categ 1 events >> {events}")
 
         return request.render('website.ai-for-work-1_1b3066_355d9b', {
             'events': events,
+            'categ': categ,
         })
 
     @http.route('/courses/sales-commercial-leadership/strategic-sales-management-foundations', type='http', auth="public", website=True)
@@ -459,11 +479,13 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(11)
 
         _logger.info(f"categ 11 events >> {events}")
 
         return request.render('website.ai-for-work-1_1b3066_355d9b_e2c965', {
             'events': events,
+            'categ': categ,
         })
 
     @http.route('/courses/leadership-change-delivery/project-management-fundamentals', type='http', auth="public", website=True)
@@ -477,11 +499,13 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(12)
 
         _logger.info(f"categ 12 events >> {events}")
 
         return request.render('website.ai-for-work-1_1b3066_13c129_7dfdcb_26adac', {
             'events': events,
+            'categ': categ,
         })
 
     @http.route('/courses/leadership-change-delivery/foundations-of-agile-at-scale', type='http', auth="public", website=True)
@@ -495,11 +519,13 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(13)
 
         _logger.info(f"categ 13 events >> {events}")
 
         return request.render('website.ai-for-work-1_1b3066_13c129_7dfdcb', {
             'events': events,
+            'categ': categ,
         })
 
     @http.route('/courses/leadership-change-delivery/introduction-cybersecurity', type='http', auth="public", website=True)
@@ -513,11 +539,13 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(14)
 
         _logger.info(f"categ 1 events >> {events}")
 
         return request.render('website.ai-for-work-1_1b3066_1818e3', {
             'events': events,
+            'categ': categ,
         })
 
     @http.route('/courses/ai-emerging-technologies/business-intelligence-data-science', type='http', auth="public", website=True)
@@ -531,11 +559,13 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(15)
 
         _logger.info(f"categ 15 events >> {events}")
 
         return request.render('website.ai-for-work-1_3efddc_1086e0', {
             'events': events,
+            'categ': categ,
         })
 
     @http.route('/courses/ai-emerging-technologies/ai-social-media', type='http', auth="public", website=True)
@@ -549,11 +579,13 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(16)
 
         _logger.info(f"categ 16 events >> {events}")
 
         return (request.render('website.ai-for-work-1_1b3066_13c129', {
             'events': events,
+            'categ': categ,
         }))
 
 
@@ -568,11 +600,13 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(17)
 
         _logger.info(f"categ 17 events >> {events}")
 
         return request.render('website.ai-for-work-1_1b3066_13c129_7dfdcb_390e93', {
             'events': events,
+            'categ': categ,
         })
 
 
@@ -588,11 +622,13 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(19)
 
         _logger.info(f"categ 19 events >> {events}")
 
         return request.render('website.ai-for-work-1_3efddc_c6cf19', {
             'events': events,
+            'categ': categ,
         })
 
     @http.route('/courses/leadership-change-delivery/transformative-leadership-2', type='http', auth="public",
@@ -607,11 +643,13 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(20)
 
         _logger.info(f"categ 20 events >> {events}")
 
         return request.render('website.ai-for-work-1_3efddc_c6cf19_29177f', {
             'events': events,
+            'categ': categ,
         })
 
     @http.route('/courses/leadership-change-delivery/transformative-leadership-3', type='http', auth="public",
@@ -626,11 +664,13 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(21)
 
         _logger.info(f"categ 21 events >> {events}")
 
         return request.render('website.ai-for-work-1_3efddc_c6cf19_f67ebe', {
             'events': events,
+            'categ': categ,
         })
 
     @http.route('/courses/leadership-change-delivery/transformative-leadership-4', type='http', auth="public",
@@ -645,11 +685,13 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(22)
 
         _logger.info(f"categ 22 events >> {events}")
 
         return request.render('website.ai-for-work-1_3efddc_c6cf19_29177f_f1504e', {
             'events': events,
+            'categ': categ,
         })
 
     @http.route('/courses/ai-emerging-technologies/agentic-ai-fundamentals', type='http', auth="public",
@@ -664,11 +706,13 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(23)
 
         _logger.info(f"categ 23 events >> {events}")
 
         return request.render('website.practical-ai-for-the-workplace_592a33', {
             'events': events,
+            'categ': categ,
         })
 
     @http.route('/courses/digital-governance-compliance-courses/cybersecurity-for-notaries', type='http', auth="public",
@@ -683,11 +727,13 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(24)
 
         _logger.info(f"categ 24 events >> {events}")
 
         return request.render('website.practical-ai-for-the-workplace_98b110_5ed383_1c31c7_126fc7', {
             'events': events,
+            'categ': categ,
         })
 
 
@@ -703,11 +749,13 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(25)
 
         _logger.info(f"categ 25 events >> {events}")
 
         return request.render('website.practical-ai-for-the-workplace_98b110_5ed383_1c31c7_126fc7_566e18', {
             'events': events,
+            'categ': categ,
         })
 
     @http.route('/courses/ai-emerging-technologies/cyber-security-for-the-modern-workplace', type='http', auth="public",
@@ -722,11 +770,13 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(26)
 
         _logger.info(f"categ 26 events >> {events}")
 
         return request.render('website.cyber_security_for_modern_places', {
             'events': events,
+            'categ': categ,
         })
 
     @http.route('/courses/ai-emerging-technologies/integrating-cyber-in-business-operations', type='http', auth="public",
@@ -741,11 +791,13 @@ class EventTypeController(http.Controller):
             ('date_begin', '>=', now),
             ('stage_id.pipe_end', '=', False)
         ])
+        categ = request.env['event.category'].sudo().with_company(company_1).browse(27)
 
         _logger.info(f"categ 27 events >> {events}")
 
         return request.render('website.integrating-cyber-in-business-operations', {
             'events': events,
+            'categ': categ,
         })
 
 
